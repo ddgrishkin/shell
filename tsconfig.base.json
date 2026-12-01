@@ -1,0 +1,3 @@
+{
+  "extends": "@ddgrishkin/config-typescript/base.json"
+}

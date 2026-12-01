@@ -1,0 +1,21 @@
+{
+  "name": "@ddgrishkin/config-typescript",
+  "description": "Shared TypeScript presets for the host platform",
+  "version": "0.0.0",
+  "exports": {
+    "./base.json": "./base.json",
+    "./library.json": "./library.json",
+    "./node.json": "./node.json",
+    "./react.json": "./react.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.json",
+    "README.md"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module"
+}

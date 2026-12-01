@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-server
+coverage
+.turbo
+@mf-types
+playwright-report
+test-results
+package-lock.json
+.skills
+plans
+host
+tetris

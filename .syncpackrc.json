@@ -1,0 +1,10 @@
+{
+  "versionGroups": [
+    {
+      "label": "Internal packages are resolved from the workspace",
+      "dependencies": ["@ddgrishkin/**"],
+      "dependencyTypes": ["prod", "dev", "peer"],
+      "pinVersion": "*"
+    }
+  ]
+}

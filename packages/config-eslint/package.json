@@ -1,0 +1,50 @@
+{
+  "name": "@ddgrishkin/config-eslint",
+  "description": "Shared flat ESLint configuration for the host platform",
+  "version": "0.0.0",
+  "dependencies": {
+    "@eslint/js": "^9.30.0",
+    "eslint-config-prettier": "^10.1.0",
+    "eslint-import-resolver-typescript": "^4.4.0",
+    "eslint-plugin-import-x": "^4.16.0",
+    "eslint-plugin-jsx-a11y": "^6.10.0",
+    "eslint-plugin-react": "^7.37.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-vitest": "^0.5.0",
+    "globals": "^16.3.0",
+    "typescript-eslint": "^8.35.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.30.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./base": "./base.js",
+    "./library": "./library.js",
+    "./node": "./node.js",
+    "./react": "./react.js",
+    "./test": "./test.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.js",
+    "README.md"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "eslint": "^9.30.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module"
+}

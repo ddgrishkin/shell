@@ -1,0 +1,43 @@
+{
+  "name": "@ddgrishkin/meta-ssr",
+  "description": "Host platform for framework-agnostic Module Federation remotes",
+  "version": "0.0.0",
+  "devDependencies": {
+    "@changesets/cli": "^2.29.0",
+    "@ddgrishkin/config-typescript": "*",
+    "prettier": "^3.8.1",
+    "syncpack": "^13.0.0",
+    "turbo": "^2.5.0",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=11.0.0"
+  },
+  "license": "MIT",
+  "packageManager": "npm@11.19.1",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "changeset": "changeset",
+    "clean": "turbo run clean && rm -rf node_modules .turbo",
+    "coverage": "turbo run coverage",
+    "dev": "turbo run dev --parallel",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "turbo run lint",
+    "quality": "npm run typecheck && npm run lint && npm run coverage && npm run build",
+    "release": "changeset publish",
+    "syncpack:check": "syncpack lint",
+    "syncpack:fix": "syncpack fix-mismatches",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e",
+    "typecheck": "turbo run typecheck",
+    "version-packages": "changeset version"
+  },
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
