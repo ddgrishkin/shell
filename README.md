@@ -15,13 +15,18 @@ Build and typecheck use TypeScript 7 through the `typescript7` alias. ESLint use
 
 ## Commands
 
-| Command             | What it does                                            |
-| ------------------- | ------------------------------------------------------- |
-| `npm run quality`   | typecheck, lint, tests, and build for affected packages |
-| `npm test`          | unit tests through Turborepo                            |
-| `npm run build`     | build every package through Turborepo                   |
-| `npm run format`    | format the repository with Prettier                     |
-| `npm run changeset` | record a version change                                 |
+| Command               | What it does                                            |
+| --------------------- | ------------------------------------------------------- |
+| `npm run quality`     | typecheck, lint, tests, and build for affected packages |
+| `npm test`            | unit tests through Turborepo                            |
+| `npm run build`       | build every package through Turborepo                   |
+| `npm run format`      | format the repository with Prettier                     |
+| `npm run lint:staged` | format staged files through lint-staged                 |
+| `npm run changeset`   | record a version change                                 |
+
+## Git hooks
+
+Husky installs a `pre-commit` hook from the root `prepare` script on `npm install`. The hook runs `npm run syncpack:fix`, `npm run lint:staged`, `npm test`, `npm run typecheck`, and `npm run lint`. Staged files are formatted by lint-staged, which reads [`.lintstagedrc.json`](.lintstagedrc.json).
 
 ## Packages
 

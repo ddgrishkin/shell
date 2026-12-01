@@ -1,19 +1,5 @@
 {
   "name": "host",
-  "private": true,
-  "type": "module",
-  "imports": {
-    "#/*": "./src/*"
-  },
-  "scripts": {
-    "dev": "vite dev --port 3000",
-    "generate-routes": "vite build",
-    "build": "vite build",
-    "preview": "vite preview",
-    "lint": "eslint",
-    "format": "prettier --write . && eslint --fix",
-    "check": "prettier --check ."
-  },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "0.10.15",
@@ -34,13 +20,27 @@
     "@vitejs/plugin-react": "^6.0.1",
     "eslint": "^9.30.0",
     "prettier": "^3.8.1",
-    "typescript": "^7.0.2",
+    "typescript": "^6",
     "vite": "^8.0.0"
+  },
+  "imports": {
+    "#/*": "./src/*"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild",
       "lightningcss"
     ]
-  }
+  },
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "check": "prettier --check .",
+    "dev": "vite dev --port 3000",
+    "format": "prettier --write . && eslint --fix",
+    "generate-routes": "vite build",
+    "lint": "eslint",
+    "preview": "vite preview"
+  },
+  "type": "module"
 }

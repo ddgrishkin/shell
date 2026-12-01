@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+
+# Fail fast: a broken commit should never reach the remote.
+set -e
+
+# Align dependency versions across workspaces and stage the rewritten manifests,
+# so the commit does not leave a dirty tree behind.
+npm run syncpack:fix
+changed_package_json=$(git diff --name-only --diff-filter=ACMR | grep 'package.json$' || true)
+if [ -n "$changed_package_json" ]; then
+  git add -- $changed_package_json
+fi
+
+# Format the staged files only, then prove the whole repository still holds.
+npm run lint:staged
+npm run test
+npm run typecheck
+npm run lint
