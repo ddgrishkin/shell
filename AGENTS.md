@@ -195,6 +195,22 @@ The reviewer checks the change:
 
 Open items for this section: required approvals, `CODEOWNERS`, and the merge strategy.
 
+## Git hooks
+
+Husky installs the `pre-commit` hook through the root `prepare` script, so `npm install` and `npm ci` wire it up. The hook runs, in order:
+
+1. `npm run syncpack:fix`, then stages the `package.json` files it rewrites.
+2. `npm run lint:staged`, which formats staged files with Prettier.
+3. `npm test`.
+4. `npm run typecheck`.
+5. `npm run lint`.
+
+Rules:
+
+- Keep the hook fast. A check that only makes sense for the whole repository belongs in CI.
+- Do not bypass the hook with `--no-verify` except to recover from a broken tool, and fix the cause in the same change.
+- Add a staged-file task to `.lintstagedrc.json`, not to the hook script.
+
 ## Commits and changesets
 
 - Keep one logical change per commit.
