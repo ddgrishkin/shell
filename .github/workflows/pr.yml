@@ -14,12 +14,12 @@ permissions:
 jobs:
   install:
     name: Install
-    uses: ./.github/workflows/install.yml
+    uses: ./.github/workflows/job_install.yml
 
   build:
     name: Build
     needs: install
-    uses: ./.github/workflows/build.yml
+    uses: ./.github/workflows/job_build.yml
 
   quality:
     name: Quality
@@ -42,10 +42,10 @@ jobs:
   publish:
     name: Publish
     needs: [build, quality, short-sha]
-    uses: ./.github/workflows/publish-cdn.yml
+    uses: ./.github/workflows/job_publish.yml
     with:
       artifacts: apps/host/dist
-      target: feat/host/pr-${{ needs.short-sha.outputs.value }}
+      target: feat/host/${{ needs.short-sha.outputs.value }}
       endpoint: 'https://storage.yandexcloud.net'
       bucket: 'gdd-public'
       region: 'ru-central1'
