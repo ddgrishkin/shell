@@ -24,7 +24,7 @@ jobs:
   quality:
     name: Quality
     needs: [install, build]
-    uses: ./.github/workflows/quality.yml
+    uses: ./.github/workflows/job_quality.yml
 
   # Short SHA of the PR head commit, used as the CDN path segment.
   short-sha:
