@@ -1,0 +1,41 @@
+on:
+  workflow_call:
+
+jobs:
+  quality:
+    name: Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Restore node_modules
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            node_modules
+            **/node_modules
+          key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          fail-on-cache-miss: true
+      - name: Restore Turborepo outputs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .turbo
+            apps/*/dist
+            packages/*/dist
+          key: turbo-build-${{ runner.os }}-${{ hashFiles('package-lock.json', 'turbo.json') }}-${{ github.sha }}
+          fail-on-cache-miss: true
+      - name: Check dependency versions
+        run: npm run syncpack:check
+      - name: Check formatting
+        run: npm run format:check
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Test with coverage
+        run: npm run coverage

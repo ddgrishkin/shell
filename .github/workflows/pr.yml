@@ -13,15 +13,12 @@ permissions:
 
 jobs:
   install:
-    name: Install
-    uses: ./.github/workflows/install.yml
+    uses: ./.github/workflows/job_install.yml
 
   build:
-    name: Build
+    uses: ./.github/workflows/job_build.yml
     needs: install
-    uses: ./.github/workflows/build.yml
 
   quality:
-    name: Quality
+    uses: ./.github/workflows/job_quality.yml
     needs: build
-    uses: ./.github/workflows/quality.yml
