@@ -109,41 +109,12 @@ jobs:
             packages/*/dist
           key: turbo-build-${{ runner.os }}-${{ hashFiles('package-lock.json', 'turbo.json') }}-${{ github.sha }}
       - name: Install AWS CLI v2
-        # https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
-        run: |
-          set -euo pipefail
-          case "$(uname -m)" in
-            x86_64) aws_arch='x86_64' ;;
-            aarch64|arm64) aws_arch='aarch64' ;;
-            *) echo "::error::Unsupported architecture: $(uname -m)"; exit 1 ;;
-          esac
-          curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-${aws_arch}.zip" -o awscliv2.zip
-          unzip -q awscliv2.zip
-          sudo ./aws/install --update
-          rm -rf aws awscliv2.zip
-          aws --version
+        run: bash .github/workflows/scripts/aws-cli-install.sh
       - name: Configure AWS CLI
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
           AWS_REGION: ${{ inputs.region }}
-        # https://yandex.cloud/ru/docs/storage/tools/aws-cli
-        run: |
-          set -euo pipefail
-          # Write the same files `aws configure` produces: a static access key and
-          # region ru-central1, plus the Object Storage endpoint.
-          mkdir -p "$HOME/.aws"
-          {
-            printf '[default]\n'
-            printf 'aws_access_key_id = %s\n' "$AWS_ACCESS_KEY_ID"
-            printf 'aws_secret_access_key = %s\n' "$AWS_SECRET_ACCESS_KEY"
-          } > "$HOME/.aws/credentials"
-          {
-            printf '[default]\n'
-            printf 'region = %s\n' "$AWS_REGION"
-            printf 'endpoint_url = %s\n' "$ENDPOINT"
-          } > "$HOME/.aws/config"
-          chmod 600 "$HOME/.aws/credentials" "$HOME/.aws/config"
-          echo "AWS CLI configured for region ${AWS_REGION}"
+        run: bash .github/workflows/scripts/aws-cli-configure.sh
       - name: Upload artifacts
-        run: bash .github/workflows/publish-cdn.sh
+        run: bash .github/workflows/scripts/aws-cli-upload.sh
