@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
 # Uploads build artifacts to an S3-compatible Object Storage bucket.
-# Invoked by .github/workflows/publish-cdn.yml.
+# Invoked by .github/workflows/publish-cdn.yml, which installs and configures
+# the AWS CLI before this script runs.
 #
 # Expected environment variables:
 #   ARTIFACTS - newline-separated list of directories and files to upload
@@ -10,6 +11,13 @@
 #   BUCKET    - target bucket name
 #   DELETE    - "true" to delete objects missing from the source (optional)
 set -euo pipefail
+
+# Installation and credentials live in the calling workflow, so fail fast with a
+# clear message instead of a bare "command not found".
+if ! command -v aws >/dev/null 2>&1; then
+  echo "::error::AWS CLI is not installed. Install and configure it before running this script."
+  exit 1
+fi
 
 delete_flag=''
 [ "${DELETE:-false}" = 'true' ] && delete_flag='--delete'
