@@ -94,6 +94,14 @@ jobs:
       ENDPOINT: ${{ inputs.endpoint }}
       BUCKET: ${{ inputs.bucket }}
       DELETE: ${{ inputs.delete }}
+      # Static access key from a service account, exported the same way `aws configure` does.
+      AWS_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+      AWS_REGION: ${{ inputs.region }}
+      AWS_DEFAULT_REGION: ${{ inputs.region }}
+      # AWS CLI 2.23+ default checksums are rejected by some S3-compatible stores.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
     steps:
       - uses: actions/checkout@v4
       - name: Restore build outputs
@@ -104,10 +112,5 @@ jobs:
             apps/*/dist
             packages/*/dist
           key: turbo-build-${{ runner.os }}-${{ hashFiles('package-lock.json', 'turbo.json') }}-${{ github.sha }}
-      - uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.S3_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.S3_SECRET_ACCESS_KEY }}
-          aws-region: ${{ inputs.region }}
       - name: Upload artifacts
         run: bash .github/workflows/publish-cdn.sh
