@@ -5,7 +5,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: pr-${{ github.event.pull_request.number }}
+  group: pr-${{ github.event.number }}
   cancel-in-progress: true
 
 permissions:
@@ -14,14 +14,41 @@ permissions:
 jobs:
   install:
     name: Install
-    uses: ./.github/workflows/install.yml
+    uses: ./.github/workflows/job_install.yml
 
   build:
     name: Build
     needs: install
-    uses: ./.github/workflows/build.yml
+    uses: ./.github/workflows/job_build.yml
 
   quality:
     name: Quality
-    needs: build
-    uses: ./.github/workflows/quality.yml
+    needs: [install, build]
+    uses: ./.github/workflows/job_quality.yml
+
+  # Short SHA of the PR head commit, used as the CDN path segment.
+  short-sha:
+    name: Resolve short SHA
+    runs-on: ubuntu-latest
+    outputs:
+      value: ${{ steps.short.outputs.value }}
+    steps:
+      - id: short
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        # GitHub expressions cannot slice strings, so trim the SHA here.
+        run: echo "value=${HEAD_SHA:0:7}" >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: Publish
+    needs: [build, quality, short-sha]
+    uses: ./.github/workflows/job_publish.yml
+    with:
+      artifacts: apps/host/dist
+      target: feat/host/${{ needs.short-sha.outputs.value }}
+      endpoint: 'https://storage.yandexcloud.net'
+      bucket: 'gdd-public'
+      region: 'ru-central1'
+    secrets:
+      S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
